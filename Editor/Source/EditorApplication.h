@@ -74,6 +74,7 @@ private:
     void DrawInspector();
     void DrawDebugPanel();
     void DrawOutputLog();
+    void DrawActiveTitleLine(const ImVec4& color, float thickness = 3.0f);
 
     // ECS interface
     void DrawEntityNode(Entity entity);

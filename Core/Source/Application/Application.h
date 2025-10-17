@@ -3,6 +3,7 @@
 
 #include "Window.h"
 #include "Input/Input.h"
+#include <imgui/imgui.h>
 #include <memory>
 
 namespace SockEngine {
@@ -33,9 +34,23 @@ protected:
     float m_FPS = 0.0f;
     float m_FrameTime = 0.0f;
 
+    // Styling
+    ImVec4 text_primary;
+    ImVec4 background_primary;
+    ImVec4 background_secondary;
+    ImVec4 background_tertiary;
+    ImVec4 highlight_primary;
+    ImVec4 highlight_secondary;
+
 private:
     static Application* s_Instance;
+
+    void SetMainStyle();
 };
+
+inline ImVec4 RgbToImVec4(unsigned int r, unsigned int g, unsigned int b, float alpha = 1.0f) {
+    return ImVec4(r / 255.0f, g / 255.0f, b / 255.0f, alpha);
+}
 
 }
 

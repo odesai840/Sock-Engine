@@ -1,7 +1,6 @@
 #include "Application.h"
 #include "Events.h"
 #include <iostream>
-#include <imgui/imgui.h>
 #include <imgui/imgui_impl_glfw.h>
 #include <imgui/imgui_impl_opengl3.h>
 #include <GLFW/glfw3.h>
@@ -92,12 +91,7 @@ Application::Application(const std::string& name) {
     io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
 
     // Set ImGui style
-    ImGui::StyleColorsDark();
-    ImGuiStyle& style = ImGui::GetStyle();
-    if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable) {
-        style.WindowRounding = 0.0f;
-        style.Colors[ImGuiCol_WindowBg].w = 1.0f;
-    }
+    SetMainStyle();
 
     // Setup ImGui backend
     ImGui_ImplGlfw_InitForOpenGL(m_Window->GetNativeWindow(), true);
@@ -156,6 +150,63 @@ void Application::Run() {
         // Swap buffers
         m_Window->SwapBuffers();
     }
+}
+
+void Application::SetMainStyle() {
+	ImGuiStyle* style = &ImGui::GetStyle();
+	ImVec4* colors = style->Colors;
+	
+	text_primary = RgbToImVec4(255, 255, 255);
+	background_primary = RgbToImVec4(38, 38, 38);
+	background_secondary = RgbToImVec4(23, 23, 23);
+	background_tertiary = RgbToImVec4(56, 56, 56);
+	highlight_primary = RgbToImVec4(170, 23, 23);
+	highlight_secondary = RgbToImVec4(209, 23, 23);
+	
+	colors[ImGuiCol_Text] = text_primary;
+	colors[ImGuiCol_WindowBg] = background_primary;
+	colors[ImGuiCol_Border] = background_tertiary;
+	colors[ImGuiCol_FrameBg] = background_secondary;
+	colors[ImGuiCol_FrameBgHovered] = highlight_primary;
+	colors[ImGuiCol_FrameBgActive] = highlight_secondary;
+	colors[ImGuiCol_TitleBg] = background_secondary;
+	colors[ImGuiCol_TitleBgActive] = background_secondary;
+	colors[ImGuiCol_TitleBgCollapsed] = background_secondary;
+	colors[ImGuiCol_SliderGrab] = highlight_primary;
+	colors[ImGuiCol_SliderGrabActive] = highlight_primary;
+	colors[ImGuiCol_Header] = background_tertiary;
+	colors[ImGuiCol_HeaderHovered] = highlight_primary;
+	colors[ImGuiCol_HeaderActive] = highlight_primary;
+	colors[ImGuiCol_TextSelectedBg] = highlight_primary;
+	colors[ImGuiCol_CheckMark] = highlight_primary;
+	colors[ImGuiCol_Button] = background_tertiary;
+	colors[ImGuiCol_ButtonHovered] = highlight_primary;
+	colors[ImGuiCol_ButtonActive] = highlight_primary;
+	colors[ImGuiCol_Separator] = background_tertiary;
+	colors[ImGuiCol_SeparatorHovered] = highlight_primary;
+	colors[ImGuiCol_SeparatorActive] = highlight_primary;
+	colors[ImGuiCol_ResizeGrip] = highlight_primary;
+	colors[ImGuiCol_ResizeGripHovered] = highlight_primary;
+	colors[ImGuiCol_ResizeGripActive] = highlight_primary;
+	colors[ImGuiCol_Tab] = background_primary;
+	colors[ImGuiCol_TabHovered] = background_tertiary;
+	colors[ImGuiCol_TabActive] = background_primary;
+	colors[ImGuiCol_TabUnfocused] = background_primary;
+	colors[ImGuiCol_TabUnfocusedActive] = background_primary;
+	colors[ImGuiCol_DockingPreview] = highlight_primary;
+	colors[ImGuiCol_DockingEmptyBg] = background_secondary;
+	
+	style->WindowRounding = 0.0f;
+	style->FrameRounding = 0.0f;
+	style->GrabRounding = 0.0f;
+	style->PopupRounding = 0.0f;
+	style->TabRounding = 0.0f;
+	style->WindowMenuButtonPosition = ImGuiDir_Right;
+	style->ScrollbarSize = 10.0f;
+	style->GrabMinSize = 10.0f;
+	style->DockingSeparatorSize = 1.0f;
+	style->SeparatorTextBorderSize = 2.0f;
+	style->WindowPadding = ImVec2(0.0f, 0.0f);
 }
 
 }

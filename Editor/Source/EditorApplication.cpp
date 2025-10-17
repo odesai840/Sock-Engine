@@ -1,5 +1,6 @@
 #include "EditorApplication.h"
 #include <imgui/imgui.h>
+#include <imgui/imgui_internal.h>
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
@@ -234,6 +235,7 @@ void EditorApplication::DrawAboutWindow() {
     
     // Create the window
     ImGui::Begin("##", &m_ShowAboutWindow, window_flags);
+    DrawActiveTitleLine(highlight_primary);
     ImGui::PopStyleVar(1);
     ImGui::Image((void*)(intptr_t)logo, displaySize);
     ImGui::Spacing();
@@ -249,6 +251,7 @@ void EditorApplication::DrawAboutWindow() {
 
 void EditorApplication::DrawViewport() {
     ImGui::Begin("Viewport");
+    DrawActiveTitleLine(highlight_primary);
     
     // Store viewport focus/hover state
     m_ViewportFocused = ImGui::IsWindowFocused();
@@ -278,6 +281,7 @@ void EditorApplication::DrawViewport() {
 
 void EditorApplication::DrawSceneHierarchy() {
     ImGui::Begin("Scene Hierarchy");
+    DrawActiveTitleLine(highlight_primary);
 
     // Display the root entity (the scene) as a header item
     Entity rootEntity = m_ActiveScene->GetRootEntity();
@@ -442,6 +446,7 @@ void EditorApplication::DrawEntityNode(Entity entity) {
 
 void EditorApplication::DrawInspector() {
     ImGui::Begin("Inspector");
+    DrawActiveTitleLine(highlight_primary);
     
     Entity selectedEntity = m_ActiveScene->GetSelectedEntity();
     if (!selectedEntity) {
@@ -756,6 +761,7 @@ void EditorApplication::DrawAddComponentPopup(Entity entity) {
 
 void EditorApplication::DrawDebugPanel() {
     ImGui::Begin("Debug");
+    DrawActiveTitleLine(highlight_primary);
     
     ImGui::Text("FPS: %.1f", m_FPS);
     ImGui::Text("Frame Time: %.3f ms", m_FrameTime);
@@ -843,8 +849,50 @@ void EditorApplication::DrawDebugPanel() {
 
 void EditorApplication::DrawOutputLog() {
     ImGui::Begin("Output Log");
+    DrawActiveTitleLine(highlight_primary);
     // Currently, there is no logging system, so the window will just be empty for now.
     ImGui::End();
+}
+
+void EditorApplication::DrawActiveTitleLine(const ImVec4& color, float thickness)
+{
+    if (!ImGui::IsWindowFocused())
+        return;
+
+    ImGuiWindow* window = ImGui::GetCurrentWindow();
+    ImDrawList* draw_list = ImGui::GetForegroundDrawList();
+
+    if (window->DockNode && window->DockNode->TabBar)
+    {
+        ImGuiTabBar* tab_bar = window->DockNode->TabBar;
+        ImGuiTabItem* tab = ImGui::TabBarFindTabByID(tab_bar, window->TabId);
+
+        if (tab)
+        {
+            float tab_x = tab_bar->BarRect.Min.x + tab->Offset;
+            float tab_y = tab_bar->BarRect.Min.y;
+            float tab_width = tab->Width;
+
+            draw_list->AddRectFilled(
+                ImVec2(tab_x, tab_y),
+                ImVec2(tab_x + tab_width, tab_y + thickness),
+                ImGui::ColorConvertFloat4ToU32(color)
+            );
+            return;
+        }
+    }
+
+    ImVec2 window_pos = ImGui::GetWindowPos();
+    const char* title = window->Name;
+    ImVec2 text_size = ImGui::CalcTextSize(title);
+    float title_padding = ImGui::GetStyle().FramePadding.x;
+    float title_x = window_pos.x + title_padding * 3.5f;
+
+    draw_list->AddRectFilled(
+        ImVec2(window_pos.x + title_padding * 1.25f, window_pos.y),
+        ImVec2(title_x + text_size.x, window_pos.y + thickness),
+        ImGui::ColorConvertFloat4ToU32(color)
+    );
 }
 
 }

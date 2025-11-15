@@ -10,15 +10,11 @@ workspace "SockEngine"
 
 OutputDir = "%{cfg.system}-%{cfg.architecture}/%{cfg.buildcfg}"
 
-group "Dependencies"
-   include "Core/ThirdParty/Include/Glad/Build-Glad.lua"
-   include "Core/ThirdParty/Include/imgui/Build-ImGui.lua"
+group "ThirdParty"
+   include "Engine/ThirdParty/glad/Build-Glad.lua"
 group ""
 
-group "Core"
-	include "Core/Build-Core.lua"
-group ""
-
-group "Editor"
+group "Engine"
+	include "Engine/Build-Core.lua"
    include "Editor/Build-Editor.lua"
 group ""
